@@ -1,64 +1,53 @@
-const Record = require("../models/Record"); // ✅ ADD THIS
+const Record = require("../models/Record");
 
-exports.getSummary = async (req, res) => {
-  try {
-    const { month } = req.query;
-
-    let filter = {
-      user: req.user.id,
-    };
-
-    if (month) {
-      const start = new Date(`${month}-01`);
-      const end = new Date(start);
-      end.setMonth(end.getMonth() + 1);
-
-      filter.date = {
-        $gte: start,
-        $lt: end,
-      };
-    }
-
-    const records = await Record.find(filter);
-
-    let income = 0;
-    let expense = 0;
-
-    records.forEach((r) => {
-      if (r.type === "income") income += r.amount;
-      else expense += r.amount;
-    });
-
-    res.json({
-      totalIncome: income,
-      totalExpense: expense,
-      balance: income - expense,
-    });
-
-  } catch (err) {
-    res.status(500).json({ msg: "Error fetching summary" });
-  }
-};
-exports.getCategoryBreakdown = async (req, res) => {
+// 🔹 Get dashboard summary
+const getDashboard = async (req, res) => {
   try {
     const records = await Record.find({ user: req.user.id });
 
-    let result = {};
+    let totalIncome = 0;
+    let totalExpense = 0;
 
     records.forEach((r) => {
-      if (!result[r.category]) {
-        result[r.category] = 0;
+      if (r.type === "income") {
+        totalIncome += r.amount;
+      } else {
+        totalExpense += r.amount;
       }
-      result[r.category] += r.amount;
     });
 
-    res.json(result);
-
+    res.json({
+      totalIncome,
+      totalExpense,
+      balance: totalIncome - totalExpense,
+    });
   } catch (err) {
-    res.status(500).json({ msg: "Error fetching category data" });
+    res.status(500).json({ msg: err.message });
   }
 };
-exports.getRecent = async (req, res) => {
+
+// 🔹 Get category-wise data
+const getCategories = async (req, res) => {
+  try {
+    const records = await Record.find({ user: req.user.id });
+
+    const categories = {};
+
+    records.forEach((r) => {
+      if (!categories[r.category]) {
+        categories[r.category] = 0;
+      }
+      categories[r.category] += r.amount;
+    });
+
+    res.json(categories);
+  } catch (err) {
+    res.status(500).json({ msg: err.message });
+  }
+};
+
+// 🔹 Get recent transactions
+const getRecent = async (req, res) => {
   try {
     const records = await Record.find({ user: req.user.id })
       .sort({ date: -1 })
@@ -66,6 +55,12 @@ exports.getRecent = async (req, res) => {
 
     res.json(records);
   } catch (err) {
-    res.status(500).json({ msg: "Error fetching recent records" });
+    res.status(500).json({ msg: err.message });
   }
+};
+
+module.exports = {
+  getDashboard,
+  getCategories,
+  getRecent,
 };

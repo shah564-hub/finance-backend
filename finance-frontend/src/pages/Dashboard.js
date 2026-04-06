@@ -7,24 +7,30 @@ function Dashboard() {
   const [recent, setRecent] = useState([]);
 
   useEffect(() => {
-    API.get("/dashboard").then((res) => setSummary(res.data));
-    API.get("/dashboard/categories").then((res) => setCategories(res.data));
-    API.get("/dashboard/recent").then((res) => setRecent(res.data));
-  }, []);
+  API.get("/dashboard").then((res) => {
+    console.log("DASHBOARD DATA:", res.data); // 👈 ADD THIS
+    setSummary(res.data);
+  });
+
+  API.get("/dashboard/categories").then((res) => setCategories(res.data));
+  API.get("/dashboard/recent").then((res) => setRecent(res.data));
+}, []);
 
   return (
-    <div>
-      <h2>Dashboard</h2>
+  <div style={{ padding: "20px" }}>
+    <h1>Finance Dashboard</h1>
 
       <h3>Summary</h3>
-      <p>Income: {summary.totalIncome}</p>
-      <p>Expense: {summary.totalExpense}</p>
-      <p>Balance: {summary.balance}</p>
+      <p>Income: {summary?.totalIncome || 0}</p>
+      <p>Expense: {summary?.totalExpense || 0}</p>
+      <p>Balance: {summary?.balance || 0}</p>
+      <hr />
 
       <h3>Categories</h3>
       {Object.entries(categories).map(([key, val]) => (
         <p key={key}>{key}: {val}</p>
       ))}
+       <hr />
 
       <h3>Recent</h3>
       {recent.map((r) => (
@@ -32,6 +38,7 @@ function Dashboard() {
       ))}
     </div>
   );
+   <hr />
 }
 
 export default Dashboard;
