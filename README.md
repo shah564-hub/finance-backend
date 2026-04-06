@@ -83,14 +83,6 @@ Role-based access control is implemented using middleware to restrict API access
 
 ---
 
-## Access Control
-
-- Viewer → Only dashboard access
-- Analyst → Can read and create records
-- Admin → Full access (CRUD + user management)
-
----
-
 ## Validation & Error Handling
 
 - Amount must be positive
