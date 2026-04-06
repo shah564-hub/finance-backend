@@ -43,3 +43,50 @@ Role-based access control is implemented using middleware to restrict API access
 cd finance-backend
 npm install
 npm run dev
+
+## API Endpoints
+
+### Auth
+- POST /api/auth/register
+- POST /api/auth/login
+
+### Records
+- GET /api/records
+- POST /api/records
+- PUT /api/records/:id
+- DELETE /api/records/:id
+
+### Dashboard
+- GET /api/dashboard
+- GET /api/dashboard/categories
+- GET /api/dashboard/recent
+
+## Setup Instructions
+
+1. Clone repo
+2. Install dependencies:
+   npm install
+
+3. Create .env file:
+   PORT=5000
+   MONGO_URI=your_mongodb_url
+   JWT_SECRET=your_secret
+
+4. Run backend:
+   npm run dev
+
+5. Run frontend:
+   cd finance-frontend
+   npm start
+
+## Access Control
+
+- Viewer → Only dashboard access
+- Analyst → Can read and create records
+- Admin → Full access (CRUD + user management)
+
+## Validation & Error Handling
+
+- Amount must be positive
+- Required fields validated
+- Proper HTTP status codes used (400, 401, 500)
