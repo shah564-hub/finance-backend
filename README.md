@@ -36,14 +36,6 @@ Role-based access control is implemented using middleware to restrict API access
 
 ---
 
-## ⚙️ How to Run
-
-### Backend
-```bash
-cd finance-backend
-npm install
-npm run dev
-
 ## API Endpoints
 
 ### Auth
@@ -61,7 +53,9 @@ npm run dev
 - GET /api/dashboard/categories
 - GET /api/dashboard/recent
 
-## Setup Instructions
+ ---
+
+ ## Setup Instructions
 
 1. Clone repo
 2. Install dependencies:
@@ -79,14 +73,36 @@ npm run dev
    cd finance-frontend
    npm start
 
+---
+
 ## Access Control
 
 - Viewer → Only dashboard access
 - Analyst → Can read and create records
 - Admin → Full access (CRUD + user management)
 
+---
+
+## Access Control
+
+- Viewer → Only dashboard access
+- Analyst → Can read and create records
+- Admin → Full access (CRUD + user management)
+
+---
+
 ## Validation & Error Handling
 
 - Amount must be positive
 - Required fields validated
 - Proper HTTP status codes used (400, 401, 500)
+
+---
+
+## ⚙️ How to Run
+
+### Backend
+```bash
+cd finance-backend
+npm install
+npm run dev
